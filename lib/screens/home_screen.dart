@@ -9,6 +9,7 @@ import '../todos/todo_repository.dart';
 import 'todo_screen.dart';
 import 'todo_screen_cubit.dart' show TodoScreenCubit;
 import 'todo_screen_lab4.dart';
+import '../auth/auth_service.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,16 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('ADMD Labs')),
+      appBar: AppBar(
+        title: const Text('ADMD Labs'),
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            icon: const Icon(Icons.logout),
+            onPressed: () => AuthService().signOut(),
+          ),
+        ],
+      ),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

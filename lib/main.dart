@@ -5,9 +5,20 @@ import 'models/book.dart';
 import 'models/magazine.dart';
 import 'models/library.dart';
 import 'models/todo.dart';
-import 'screens/home_screen.dart';
+import 'auth/auth_gate.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await GoogleSignIn.instance.initialize(
+    serverClientId:
+        '501941325138-qg2kv5v5rlm75jccogbnm5lgj3cvm0dr.apps.googleusercontent.com',
+  );
   // --- Lab 4 Task I ---
   const a = Todo(userId: 1, id: 1, title: 'Test', completed: false);
   const b = Todo(userId: 1, id: 1, title: 'Test', completed: false);
@@ -103,5 +114,5 @@ void main() {
         ],
       ),
     );
-      runApp(const MaterialApp(home: HomeScreen()));
+      runApp(const MaterialApp(home: AuthGate()));
 }
