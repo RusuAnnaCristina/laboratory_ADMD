@@ -10,6 +10,7 @@ import 'todo_screen.dart';
 import 'todo_screen_cubit.dart' show TodoScreenCubit;
 import 'todo_screen_lab4.dart';
 import '../auth/auth_service.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -61,6 +62,11 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               child: const Text('Lab 5 Task II: Bloc'),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => context.push('/live'),
+              child: const Text('Lab 6: Live screen'),
             ),
           ],
         ),
